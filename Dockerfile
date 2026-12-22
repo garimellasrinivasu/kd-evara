@@ -1,6 +1,10 @@
-FROM httpd:2.4-alpine
+FROM node:20-alpine
 
-# Copy Next.js static export ('out/') into Apache's document root
-COPY out/ /usr/local/apache2/htdocs/
+WORKDIR /app
+COPY package*.json ./
+COPY node_modules ./node_modules
+COPY .next ./.next
+COPY public ./public
 
-EXPOSE 80
+EXPOSE 3000
+CMD ["npm", "start"]
