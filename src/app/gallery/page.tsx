@@ -1,43 +1,45 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import PageHero from "@/components/PageHero";
+import GalleryHub, { type GalleryProject } from "@/components/GalleryHub";
+import type { GalleryCategory } from "@/components/GalleryBrowser";
+import generated from "@/data/gallery.generated.json";
+import { villaElevations } from "@/data/gallery";
+import { completedProjects, otherOngoing } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: "Gallery of Evara villas, entrance and clubhouse at Dundigal, Hyderabad.",
+  description: "Photographs and drone footage from the ongoing and completed projects of Kalpavruksha Developers.",
 };
 
-const photos = [
-  { src: "/evara/villa-row-front.jpg", alt: "Row of Evara villas, front view", cap: "Villa row", wide: true },
-  { src: "/evara/entrance.jpg", alt: "Evara entrance", cap: "Entrance" },
-  { src: "/evara/clubhouse.jpg", alt: "Evara clubhouse", cap: "Clubhouse" },
-  { src: "/evara/villa-single-a.jpg", alt: "Evara villa with balcony", cap: "Villa elevation" },
-  { src: "/evara/villa-single-b.jpg", alt: "Evara villa, front view", cap: "Villa front view" },
-  { src: "/evara/villa-row-angle.jpg", alt: "Evara villas, street view", cap: "Streetscape", wide: true },
-];
+const short: Record<string, string> = {
+  "sri-nivasam": "Sri Nivasam",
+  "praneeth-pranav-blooms": "Blooms",
+  "sri-ganapathy-sachchidhananda-ashram": "Ashram",
+  "abbkn-satram": "Satram",
+  "sri-rajarajeshwari-shakthi-panchayatana-temple": "Temple",
+};
 
 export default function Gallery() {
+  const synced = (generated as { categories: GalleryCategory[] }).categories;
+  // Evara comes from the synced Desktop folder, construction update first
+  const evaraCats = [...synced.filter((c) => c.slug.startsWith("construction")), ...synced.filter((c) => !c.slug.startsWith("construction"))];
+
+  const projects: GalleryProject[] = [
+    { slug: "evara", name: "Kalpavruksha’s EVARA", short: "EVARA", status: "ongoing", place: "Dundigal, Exit No. 5, Hyderabad", cover: villaElevations()[0]?.src ?? null, href: "/project/evara", categories: evaraCats },
+    ...otherOngoing.map((o): GalleryProject => ({ slug: o.slug, name: o.name, short: "Arcadia Premium", status: "ongoing", place: o.place, cover: o.hero || null, href: "/project#ongoing", categories: [] })),
+    ...completedProjects.map((c): GalleryProject => ({
+      slug: c.slug, name: c.name, short: short[c.slug], status: "completed", place: c.location, cover: c.hero || null, href: `/project/${c.slug}`,
+      categories: c.gallery.length ? [{ slug: "photos", label: "Photos", title: c.name, desc: `${c.type} · ${c.location}`, items: c.gallery.map((g) => ({ type: "image" as const, src: g.src, alt: g.alt, caption: c.name })) }] : [],
+    })),
+  ];
+
   return (
     <>
-      <PageHero kicker="Gallery" title="A glimpse of Evara" sub="Villa elevations, entrance and clubhouse at Dundigal, Hyderabad." />
+      <PageHero kicker="Gallery" title="Our Projects in Pictures" sub="Photographs and drone footage from our ongoing and completed projects." />
       <section className="section">
         <div className="wrap">
-          <div className="gpage">
-            {photos.map((g) => (
-              <a
-                key={g.src}
-                href={g.src}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`gp-item${g.wide ? " gp-wide" : ""}`}
-                style={{ position: "relative", overflow: "hidden", display: "block" }}
-              >
-                <Image src={g.src} alt={g.alt} fill sizes="(max-width:760px) 100vw, 50vw" />
-                <span className="gp-cap">{g.cap}</span>
-              </a>
-            ))}
-          </div>
-          <p className="caption">Images are artist’s impressions and are subject to change. For illustration only.</p>
+          <GalleryHub projects={projects} />
+          <p className="caption">Renders and elevations are artist’s impressions, subject to change and for illustration only. Drone videos and construction photographs are actual site footage.</p>
         </div>
       </section>
     </>

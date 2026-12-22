@@ -14,7 +14,7 @@ export type CompletedProject = {
   developer: string;
   summary: string;
   description: string[];
-  hero: string;
+  hero: string; // leave empty until photos are available
   intro?: Img[];
   highlights?: { t: string; d?: string }[];
   facts: [string, string][];
@@ -70,10 +70,10 @@ export const completedProjects: CompletedProject[] = [
       "Thoughtfully designed homes and commercial spaces built with quality, trust and long-term value in mind. Delivering well-planned properties that combine modern living, strong construction and prime locations.",
       "Sri Nivasam is a gated neighbourhood spread across 2 acres of land that can accommodate 190 families. It is designed to assure maximum peace, serenity and abundance of light and air, with an 8 feet corridor, 9 elevators and a service lift. The club house also equips everything you need.",
     ],
-    hero: `${sn}/hero.webp`,
+    hero: `${sn}/landing.webp`,
     intro: [
-      { src: `${sn}/intro-1.webp`, alt: "Sri Nivasam elevation" },
-      { src: `${sn}/intro-2.webp`, alt: "Sri Nivasam view" },
+      { src: `${sn}/aerial.webp`, alt: "Sri Nivasam aerial view" },
+      { src: `${sn}/clubhouse.webp`, alt: "Sri Nivasam club house" },
     ],
     highlights: [
       { t: "2 Acres", d: "of land" },
@@ -308,9 +308,37 @@ export const completedProjects: CompletedProject[] = [
     mapEmbedUrl: "https://maps.google.com/maps?q=Akhila%20Bharteeya%20Brahmana%20Karivena%20Nityaannadana%20Satram&t=m&z=14&output=embed&iwloc=near",
     sourceUrl: "https://sridevelopers.com/project/akhila-baratiya-brahmana-karivena-nityannadana-satram/",
   },
+  {
+    slug: "sri-rajarajeshwari-shakthi-panchayatana-temple",
+    name: "Sri Rajarajeshwari Shakthi Panchayatana Temple",
+    type: "Temple project",
+    location: "Indresham",
+    status: "Completed",
+    developer: "Kalpavruksha Developers",
+    summary: "A temple project completed by Kalpavruksha Developers. Details and photographs will be added shortly.",
+    description: [
+      "A temple project completed by Kalpavruksha Developers, built with the same care and attention to quality as our residences.",
+      "The full project details and photographs will be added here shortly.",
+    ],
+    hero: "",
+    facts: [
+      ["Project type", "Temple project"],
+      ["Status", "Completed"],
+      ["Developer", "Kalpavruksha Developers"],
+    ],
+    gallery: [],
+    videos: [],
+    mapEmbedUrl: "https://maps.google.com/maps?q=17.5524656,78.2641177&z=16&output=embed",
+    sourceUrl: "https://maps.app.goo.gl/tY5w2dbhaQBLngRU8",
+  },
 ];
 
 // Upcoming projects. Replace the placeholder when a launch is announced.
 export const upcomingProjects = [
   { name: "New launch", type: "Details to be announced", location: "Hyderabad" },
+];
+
+// Other ongoing projects shown beside Evara. Fill in the details and add a hero photo when ready.
+export const otherOngoing = [
+  { slug: "praneeth-pranav-arcadia-premium", name: "Praneeth Pranav Arcadia Premium", tag: "Premium residences", place: "Hyderabad", hero: "" },
 ];

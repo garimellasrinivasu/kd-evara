@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import LeadForm from "@/components/LeadForm";
-import { amenities, company, evaraFacts, project, villaImages } from "@/data/site";
+import { clubhousePhotos, FALLBACK_IMAGE } from "@/data/gallery";
+import { amenities, company, evaraFacts, locationAdvantages, project, villaImages } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Evara Luxury Villas",
@@ -14,6 +15,10 @@ export default function EvaraProject() {
   return (
     <div className="evara-page">
       <section className="ev-hero">
+        <div className="ev-bg" aria-hidden="true">
+          <Image src={project.hero} alt="" fill sizes="1280px" quality={95} priority unoptimized />
+        </div>
+        <div className="ev-shade" aria-hidden="true" />
         <div className="wrap ev-hero-grid">
           <div>
             <h1 className="ev-h1">
@@ -26,9 +31,6 @@ export default function EvaraProject() {
               <Link className="btn btn-ghost" href="/brochure">Download brochure</Link>
             </div>
           </div>
-          <div className="imgbox ev-photo">
-            <Image src="/evara/villa-row-angle.jpg" alt="Evara villas, street view" fill sizes="(max-width:960px) 100vw, 560px" priority />
-          </div>
         </div>
       </section>
 
@@ -38,12 +40,17 @@ export default function EvaraProject() {
             <p className="kicker dark">Project snapshot</p>
             <h2>At a glance</h2>
             <span className="rule" />
-            <p className="lead">Contact: {company.phone} · {company.phone2}</p>
+            <p className="lead">The key facts about Evara, in one place.</p>
+            <div className="glance-cta">
+              <a className="btn btn-gold" href="#enquire">Book a site visit</a>
+              <a className="btn btn-outline" href={`tel:${company.phone.replace(/\s/g, "")}`}>Call {company.phone}</a>
+            </div>
+            <p className="glance-alt">Or call <a href={`tel:${company.phone2.replace(/\s/g, "")}`}>{company.phone2}</a></p>
           </div>
           <table className="facts">
             <tbody>
-              {evaraFacts.map(([k, v]) => (
-                <tr key={k}><th scope="row">{k}</th><td className={v === "To be added" ? "tbd" : ""}>{v}</td></tr>
+              {evaraFacts.filter(([, v]) => v !== "To be added").map(([k, v]) => (
+                <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>
               ))}
             </tbody>
           </table>
@@ -69,7 +76,7 @@ export default function EvaraProject() {
       <section className="section">
         <div className="wrap split center">
           <div className="imgbox big">
-            <Image src="/evara/clubhouse.jpg" alt="Evara clubhouse elevation" fill sizes="(max-width:960px) 100vw, 560px" />
+            <Image src={clubhousePhotos()[0]?.src ?? FALLBACK_IMAGE} alt="Evara clubhouse elevation" fill sizes="(max-width:960px) 100vw, 560px" />
           </div>
           <div>
             <p className="kicker dark">Clubhouse</p>
@@ -101,19 +108,33 @@ export default function EvaraProject() {
         <div className="wrap split">
           <div>
             <p className="kicker dark">Location</p>
-            <h2>Dundigal, Exit No. 5</h2>
+            <h2>Dundigal</h2>
             <span className="rule" />
-            <p className="lead">{project.siteAddress}</p>
           </div>
-          {project.mapEmbedUrl ? (
-            <iframe className="map" title="Evara location" src={project.mapEmbedUrl} loading="lazy" />
-          ) : (
-            <div className="ph tall">Google Map to be added</div>
-          )}
+          <iframe className="map" title="Map showing the location of Kalpavruksha Evara" src={project.mapEmbedUrl} loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
         </div>
       </section>
 
-      <section id="enquire" className="section cream">
+      <section className="section cream">
+        <div className="wrap center-text">
+          <p className="kicker dark">Around Evara</p>
+          <h2>Location advantages</h2>
+          <span className="rule mid" />
+          <div className="lm-scroll lm-big">
+            <div className="lm-fig">
+              <Image src="/evara/location-map.webp" alt="Map showing Evara at Dundigal, Exit No. 5, with nearby schools, colleges, hospitals and IT parks" width={2400} height={1028} sizes="2400px" quality={100} unoptimized />
+            </div>
+          </div>
+          <ul className="la-list">
+            {locationAdvantages.map(([t, d]) => (
+              <li key={d}><strong>{t}</strong><span>{d}</span></li>
+            ))}
+          </ul>
+          <p className="lm-note">Map not to scale. Locations are indicative. Swipe sideways on small screens to see the full map.</p>
+        </div>
+      </section>
+
+      <section id="enquire" className="section">
         <div className="wrap split">
           <div>
             <p className="kicker dark">Enquire</p>

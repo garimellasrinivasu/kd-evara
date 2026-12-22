@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-export default function CountUp({ to, decimals = 0, suffix = "" }: { to: number; decimals?: number; suffix?: string }) {
+export default function CountUp({ to, decimals = 0, suffix = "", afterScroll = false }: { to: number; decimals?: number; suffix?: string; afterScroll?: boolean }) {
   const [v, setV] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -18,9 +18,14 @@ export default function CountUp({ to, decimals = 0, suffix = "" }: { to: number;
     };
     const el = ref.current;
     if (!el || !("IntersectionObserver" in window)) { run(); return; }
-    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); run(); } }, { threshold: 0.4 });
+    // afterScroll: wait until the visitor has started scrolling AND the number is on screen
+    let seen = false, scrolled = !afterScroll, started = false;
+    const go = () => { if (!started && seen && scrolled) { started = true; run(); } };
+    const onScroll = () => { scrolled = true; window.removeEventListener("scroll", onScroll); go(); };
+    if (afterScroll) window.addEventListener("scroll", onScroll, { passive: true });
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { seen = true; io.disconnect(); go(); } }, { threshold: 0.4 });
     io.observe(el);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+    return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
   }, [to]);
   return <span ref={ref}>{v.toFixed(decimals)}{suffix}</span>;
 }

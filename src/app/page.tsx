@@ -1,16 +1,45 @@
+import MapLink from "@/components/MapLink";
 import Image from "next/image";
 import Link from "next/link";
 import LeadForm from "@/components/LeadForm";
+import { eastVillas, westVillas, clubhousePhotos, villaElevations } from "@/data/gallery";
 import HeroVideo from "@/components/HeroVideo";
+import MosaicReveal from "@/components/MosaicReveal";
 import Testimonials from "@/components/Testimonials";
-import { company, project, heroVideos, homeAbout, homeStory } from "@/data/site";
+import { company, project, heroVideos, heroPoster, homeAbout, homeStory } from "@/data/site";
+
+
+// Five photos for the home "Glimpse" mosaic, taken from the synced Desktop folder
+function mosaicPhotos() {
+  const e = eastVillas(), w = westVillas(), c = clubhousePhotos();
+  const picks = [
+    { p: e[0], cap: "East villas" }, { p: w[0], cap: "West villas" }, { p: c[0], cap: "Clubhouse" },
+    { p: e[2] ?? e[1], cap: "East villas" }, { p: w[1] ?? e[1], cap: "West villas" },
+  ];
+  const used = new Set<string>();
+  const spare = villaElevations();
+  const cls = ["m-a", "m-b", "m-c", "m-d", "m-e"];
+  return picks.map((x, i) => {
+    let p = x.p && !used.has(x.p.src) ? x.p : spare.find((s) => !used.has(s.src));
+    if (!p) return null;
+    used.add(p.src);
+    return { src: p.src, alt: p.alt, cap: x.cap, cls: cls[i] };
+  }).filter((x): x is { src: string; alt: string; cap: string; cls: string } => !!x);
+}
 
 export default function Home() {
   return (
     <>
       <section className="hero">
-        <HeroVideo sources={heroVideos} />
+        <HeroVideo sources={heroVideos} poster={heroPoster} />
         <div className="hero-shade" />
+        <aside className="hero-update" aria-label="Construction update">
+          <i className="hu-dot" aria-hidden="true" />
+          <span className="hu-body">
+            <b className="hu-name">Kalpavruksha’s Evara</b>
+            <em className="hu-month">November 2026 Construction Update</em>
+          </span>
+        </aside>
         <div className="hero-main">
         <div className="wrap hero-grid">
           <div>
@@ -73,23 +102,17 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-head center">
             <p className="kicker dark">Gallery</p>
-            <h2>A Glimpse of Evara</h2>
+            <h2>A Glimpse of Kalpavruksha’s EVARA</h2>
             <span className="rule" />
           </div>
-          <div className="mosaic">
-            {[
-              { src: "/evara/villa-row-front.jpg", alt: "Row of Evara villas, front view", cap: "Villa row", cls: "m-a" },
-              { src: "/evara/entrance.jpg", alt: "Evara entrance", cap: "Entrance", cls: "m-b" },
-              { src: "/evara/clubhouse.jpg", alt: "Evara clubhouse", cap: "Clubhouse", cls: "m-c" },
-              { src: "/evara/villa-single-b.jpg", alt: "An Evara villa", cap: "Villa", cls: "m-d" },
-              { src: "/evara/villa-row-angle.jpg", alt: "Evara villas, angled view", cap: "Streetscape", cls: "m-e" },
-            ].map((g) => (
+          <MosaicReveal>
+            {mosaicPhotos().map((g) => (
               <figure key={g.src} className={`m-item ${g.cls}`} style={{ position: "relative", overflow: "hidden" }}>
                 <Image src={g.src} alt={g.alt} fill sizes="(max-width:760px) 100vw, 50vw" />
                 <figcaption>{g.cap}</figcaption>
               </figure>
             ))}
-          </div>
+          </MosaicReveal>
           <p className="mosaic-note">Artist’s impressions, for illustration only.</p>
           <div className="center-btn"><Link className="btn btn-outline-dark" href="/gallery">View full gallery</Link></div>
         </div>
@@ -106,8 +129,8 @@ export default function Home() {
             <p className="lead">Call, WhatsApp or send us your details. Our team will get back to you within a few hours.</p>
             <div className="info-card"><small>Call / WhatsApp</small><strong>{company.phone}<br />{company.phone2}</strong></div>
             <div className="info-card"><small>Email</small><strong>{company.email}</strong></div>
-            <div className="info-card"><small>Corporate office</small><strong>{company.corporateOffice}</strong></div>
-            <div className="info-card"><small>Site office</small><strong>{company.siteOffice}</strong></div>
+            <div className="info-card"><small>Corporate office</small><strong>{company.corporateOffice}</strong><MapLink which="corporate" /></div>
+            <div className="info-card"><small>Site office</small><strong>{company.siteOffice}</strong><MapLink which="site" /></div>
           </div>
           <div className="form-card">
             <p className="kicker dark">Enquiry</p>

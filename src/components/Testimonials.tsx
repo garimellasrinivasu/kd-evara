@@ -1,4 +1,5 @@
 import { testimonials } from "@/data/site";
+import RevealGroup from "./RevealGroup";
 import ScrollMark from "./ScrollMark";
 
 type T = { name: string; project?: string; text: string };
@@ -9,26 +10,9 @@ const placeholder: T = {
   text: "A genuine customer review will appear here once it is added.",
 };
 
-function Card({ t, dark }: { t: T; dark?: boolean }) {
-  return (
-    <figure className={`tv-card${dark ? " dark" : ""}`}>
-      <div className="tv-stars" aria-label="5 out of 5 stars">★★★★★</div>
-      <blockquote>“{t.text}”</blockquote>
-      <figcaption>
-        <strong>{t.name}</strong>
-        {t.project && <small>{t.project}</small>}
-      </figcaption>
-    </figure>
-  );
-}
-
+// Small quote cards shown together on the navy band; they rise into place one after another.
 export default function Testimonials() {
-  // Real reviews first; remaining slots show placeholders (a real review is never repeated).
-  const list: T[] = [...testimonials];
-  while (list.length < 8) list.push(placeholder);
-  const cols: T[][] = [[], []];
-  list.forEach((t, i) => cols[i % 2].push(t));
-  const dirs = ["up", "down"];
+  const list: T[] = testimonials.length ? testimonials : [placeholder];
 
   return (
     <section className="section tv" id="testimonials">
@@ -40,24 +24,19 @@ export default function Testimonials() {
         </div>
 
         <div className="tv-stage">
-        <ScrollMark text="CLIENTS SAY" />
-        <div className="tv-cols" aria-label="Customer reviews">
-          {cols.map((c, ci) => (
-            <div key={ci} className={`tv-col ${dirs[ci]}${ci === 1 ? " mid" : ""}`}>
-              <div className="tv-track">
-                {[...c, ...c].map((t, i) => (
-                  <Card key={i} t={t} dark={ci === 1} />
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="tv-mobile" aria-label="Customer reviews">
-          {list.map((t, i) => (
-            <Card key={i} t={t} dark={i % 2 === 1} />
-          ))}
-        </div>
+          <ScrollMark text="CLIENTS SAY" range={0.08} />
+          <RevealGroup className="tg" threshold={0.1}>
+            {list.map((t, i) => (
+              <figure key={i} className="tg-card">
+                <span className="tg-mark" aria-hidden="true">“</span>
+                <blockquote>{t.text}</blockquote>
+                <figcaption>
+                  <strong>{t.name}</strong>
+                  {t.project && <small>{t.project}</small>}
+                </figcaption>
+              </figure>
+            ))}
+          </RevealGroup>
         </div>
       </div>
     </section>

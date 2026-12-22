@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 
+// One logo, original colours everywhere (always on a white background).
 export default function Brand() {
   return (
     <Link className="brand" href="/" aria-label="Kalpavruksha Developers home">
       <span className="brand-tile">
-        <Image src="/logos/kd-icon.png" alt="" width={420} height={477} priority />
+        <Image className="bi-orig" src="/logos/kd-icon.png" alt="" width={420} height={477} priority />
       </span>
       <span className="brand-text">
         <span className="brand-name">Kalpavruksha</span>

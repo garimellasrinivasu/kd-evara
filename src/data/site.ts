@@ -1,3 +1,4 @@
+import { villaElevations, FALLBACK_IMAGE } from "./gallery";
 // ALL website content lives in src/data. Edit these files to change text, numbers and images.
 // Items marked "to be added" are placeholders.
 
@@ -9,8 +10,10 @@ export const company = {
   whatsapp: "919959615846", // digits only, with country code
   email: "info@kalpavrukshadevelopers.com", // placeholder
   website: "www.kalpavrukshadevelopers.com",
-  corporateOffice: "Bowrampet Road, Hyderabad, Telangana 500043",
-  siteOffice: "Gowdavelli-Dundigal Road, Hyderabad, Telangana",
+  corporateOffice: "Kalpavruksha Developers, Bowrampet Road, Hyderabad, Telangana 500043",
+  siteOffice: "Kalpavruksha’s EVARA, Gowdavelli-Dundigal Road, Hyderabad, Telangana",
+  siteMapUrl: "https://maps.app.goo.gl/A7puT9JaNgAy4WWQ7",
+  corporateMapUrl: "https://maps.app.goo.gl/STA2YJSMYFF8tvJr9",
   legalName: "", // e.g. "Kalpavruksha Developers Private Limited"
   cin: "", // company CIN, if applicable
   rera: "", // RERA registration number for Evara, once available
@@ -23,21 +26,21 @@ export const nav: { label: string; href: string; children?: { label: string; hre
     href: "/about",
     children: [
       { label: "Company profile", href: "/about" },
-      { label: "Leadership", href: "/about/leadership" },
-      { label: "Mission and values", href: "/about/mission-values" },
+      { label: "Leadership and vision", href: "/about/leadership" },
     ],
   },
   {
     label: "Projects",
     href: "/project",
     children: [
-      { label: "Completed", href: "/project#completed" },
       { label: "Ongoing", href: "/project#ongoing" },
       { label: "Upcoming", href: "/project#upcoming" },
+      { label: "Completed", href: "/project#completed" },
     ],
   },
   { label: "Gallery", href: "/gallery" },
-  { label: "Contact", href: "/contact" },
+  { label: "Blogs", href: "/blogs" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 // The ongoing project: Evara
@@ -48,16 +51,16 @@ export const project = {
   place: "Dundigal, Exit No. 5, Hyderabad",
   siteAddress: "Dundigal, Exit No. 5 (ORR), Hyderabad",
   intro:
-    "Evara is a gated community of 111 villas on 6.35 acres at Dundigal, Exit No. 5. Elevating luxury living with a premium clubhouse and a full range of lifestyle amenities.",
+    "Evara is a villa community of 111 villas on 6.35 acres at Dundigal, Exit No. 5. Elevating luxury living with a premium clubhouse and a full range of lifestyle amenities.",
   approval: "HMDA approved",
-  mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4680.498973748959!2d78.37869247591304!3d17.563084197718453!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb8d0078b4ab7b%3A0xb537efbf69245d77!2sKalpavruksha%20Developers!5e1!3m2!1sen!2sin!4v1796143860128!5m2!1sen!2sin", // Google Maps "Embed a map" src link for the exact pin
+  mapEmbedUrl: "https://maps.google.com/maps?q=17.608829,78.431950&z=17&output=embed", // Google Maps "Embed a map" src link for the exact pin
   brochureUrl: "", // e.g. /brochure/evara.pdf (put the file in the public folder)
   sizes: ["Any", "167 – 190 sq. yds", "191 – 223 sq. yds"],
-  hero: "/evara/entrance.jpg",
+  hero: villaElevations()[0]?.src ?? FALLBACK_IMAGE, // first synced villa elevation
 };
 
 export const stats = [
-  { v: "6.35", u: "Acres", l: "Gated community" },
+  { v: "6.35", u: "Acres", l: "Villa community" },
   { v: "111", u: "Villas", l: "Luxury villas" },
   { v: "167–223", u: "", l: "Sq. yards plots" },
   { v: "HMDA", u: "", l: "Approved" },
@@ -66,17 +69,18 @@ export const stats = [
 export const trust = [
   { icon: "shield", t: "HMDA approved", d: "Approved project at Dundigal, Exit No. 5" },
   { icon: "wall", t: "Premium clubhouse", d: "Multipurpose hall, gym and indoor games" },
-  { icon: "bolt", t: "24/7 security", d: "A safe, gated community with 2 car EV charging" },
+  { icon: "bolt", t: "24/7 security", d: "A safe villa community with EV car charging provision" },
 ];
 
 export const amenities = [
   { icon: "wall", t: "Premium clubhouse" },
-  { icon: "ev", t: "2 car EV charging" },
+  { icon: "ev", t: "EV car charging provision" },
   { icon: "shield", t: "24/7 security" },
   { icon: "hall", t: "Multipurpose hall" },
   { icon: "game", t: "Indoor games" },
   { icon: "amph", t: "Amphitheatre" },
   { icon: "tree", t: "Children’s play area" },
+  { icon: "park", t: "Park and lawn" },
   { icon: "ball", t: "Cricket net" },
   { icon: "ball", t: "Pickle ball court" },
   { icon: "cycle", t: "Cycling and jogging track" },
@@ -86,21 +90,16 @@ export const amenities = [
 export const evaraFacts: [string, string][] = [
   ["Project", "Evara by Kalpavruksha Developers"],
   ["Project type", "Luxury villas"],
-  ["Location", "Dundigal, Exit No. 5 (ORR), Hyderabad"],
+  ["Location", "Dundigal"],
   ["Land", "6.35 acres"],
   ["Total villas", "111 villas"],
   ["Plot sizes", "167 – 223 sq. yards"],
   ["Approval", "HMDA approved"],
   ["RERA no.", "To be added"],
-  ["Clubhouse", "Premium clubhouse"],
+  ["Clubhouse", "Premium clubhouse with multipurpose hall, gym and indoor games"],
 ];
 
-export const villaImages = [
-  { src: "/evara/villa-row-front.jpg", alt: "Evara villas, front elevation" },
-  { src: "/evara/villa-single-a.jpg", alt: "Evara villa elevation with balcony" },
-  { src: "/evara/villa-single-b.jpg", alt: "Evara villa, front view" },
-  { src: "/evara/villa-row-angle.jpg", alt: "Evara villas, street view" },
-];
+export const villaImages = villaElevations().slice(0, 4);
 
 export const brochure = {
   title: "Evara Brochure",
@@ -126,7 +125,7 @@ export const values = [
 export const companyMilestones = [
   { v: "2024", l: "Kalpavruksha Developers established" },
   { v: "111", l: "Villas at Evara, Dundigal" },
-  { v: "6.35 Acres", l: "Evara gated community" },
+  { v: "6.35 Acres", l: "Evara villa community" },
 ];
 
 export const md = {
@@ -136,48 +135,41 @@ export const md = {
   photo: "/team/bala-prakash-v2.jpg",
   summary: [
     "Civil engineering professional and real estate entrepreneur with 28+ years of on-ground project execution and development experience in the Indian residential real estate industry. His focus is the planning, construction and delivery of premium villa communities and apartment developments across Hyderabad and Telangana.",
-    "His career blends a decade-long tenure with the Praneeth Group (2007 to 2016), where he executed and delivered 632 villa units aggregating 11.45 lakh sq. ft. of built-up area, with nearly a decade as an own promoter: Co-Founder of Sri Developers (2017) and Founder & Managing Director of Kalpavruksha Developers (2024).",
+    "He began his career in 1998 as a Site Engineer with civil contracting firms in and around Hyderabad. From 2007 to 2016 he worked with the Praneeth Group, rising from Project Manager to Assistant General Manager (Projects). He then co-founded Sri Developers (2017 to 2024) before founding Kalpavruksha Developers in 2024, where he is Founder & Managing Director.",
   ],
   figures: [
     { v: "28+", l: "Years of civil engineering and real estate experience" },
-    { v: "632", l: "Villas executed and delivered" },
-    { v: "11.45 L", l: "Sq. ft. of villa construction executed" },
+    { v: "600+", l: "Villas executed and delivered" },
+    { v: "11+ L", l: "Sq. ft. of villa construction executed" },
     { v: "5 L+", l: "Sq. ft. delivered as a promoter" },
   ],
-  career: [
-    { years: "2024 – Present", role: "Founder & Managing Director", org: "Kalpavruksha Developers", text: "Established Kalpavruksha Developers in 2024 as sole promoter, with a focus on premium villa communities in Hyderabad’s high-growth corridor. Direct, end-to-end accountability for land aggregation, design, statutory approvals, civil construction, sales and customer handover. Flagship project: Evara villa community at Dundigal." },
-    { years: "2017 – 2024", role: "Co-Founder Partner", org: "Sri Developers", text: "Co-founded Sri Developers in 2017, a partnership firm focused on residential villa, apartment and institutional / charitable construction projects across Telangana and Andhra Pradesh. Responsibilities included partner-level governance, project planning, civil execution oversight and customer delivery management." },
-    { years: "2007 – 2016", role: "Project Manager / Assistant General Manager (Projects)", org: "Praneeth Group", text: "Close to a decade with the Praneeth Group, growing from Project Manager to Assistant General Manager (Projects), owning villa community and apartment developments across western Hyderabad (Mallampet, Bowrampet, Beeramguda and Bachupally). Work covered master plan and unit design coordination, BOQ preparation and contracting, vendor and labour management, on-site civil and MEP execution, RCC and finishing quality control, statutory liaison with HMDA / GHMC, and customer handover and post-handover support." },
-    { years: "1998 – 2007", role: "Site Engineer", org: "Civil contracting firms", text: "Nine years as a Site Engineer with reputed civil contracting firms in and around Hyderabad, gaining hands-on exposure across the full construction lifecycle: earthwork and excavation, RCC framing, masonry, plastering, plumbing and electrical coordination, finishing trades and final handover." },
-  ],
   expertise: [
-    "End-to-end execution of large villa communities (3 BHK / 4 BHK / row houses) and high-rise apartment projects",
-    "Own-promoter experience across the project lifecycle: land aggregation, due diligence, JD / JV structuring, design, financing, execution, sales and handover",
-    "Master plan, unit plan and architectural design coordination with consultant architects and structural engineers",
-    "Civil construction management: BOQ preparation, vendor and sub-contractor empanelment, rate analysis, contracting and on-site supervision",
-    "RCC, masonry and finishing quality control; MEP, plumbing and external development coordination",
-    "Statutory approvals and liaison: HMDA / GHMC building and layout permissions, RERA documentation, occupancy certificates",
-    "Project planning, scheduling and progress monitoring for multi-block, multi-acre developments",
-    "Construction safety, site labour management and statutory compliance",
-    "Customer handover protocols, snag list closure and post-handover technical support",
+    "Villa communities (3 BHK, 4 BHK, row houses) and high-rise apartments, built end to end",
+    "Own-promoter experience, from land purchase to final handover",
+    "Master plan and home design, with architects and structural engineers",
+    "Construction planning: cost estimates, contractors and site supervision",
+    "Quality checks on structure, finishing, plumbing and electrical work",
+    "HMDA / GHMC approvals, RERA documentation and occupancy certificates",
+    "Scheduling and progress tracking for large, multi-acre projects",
+    "Site safety, labour management and legal compliance",
+    "Smooth handover, snag closure and after-sales technical support",
   ],
-  education: { degree: "Diploma in Civil Engineering", body: "State Board of Technical Education & Training", year: "1991" },
 };
 
 export const missionVision = {
   mission:
     "To deliver trust through quality, integrity and on-time delivery: well-planned homes, built with attention to detail and handed over with complete documentation.",
   vision:
-    "To build communities that go beyond housing: gated, green and well connected, in locations chosen for long-term growth, where families feel at home for generations.",
+    "To build communities that go beyond housing: green and well connected, in locations chosen for long-term growth, where families feel at home for generations.",
 };
 
 export const coreValues = [
-  { t: "Customer first", d: "Every decision begins with what the buyer and the family need, from the first site visit to registration and handover." },
-  { t: "Transparency", d: "Approved layouts, clear titles and registered agreements, with every document open to verification before you book." },
-  { t: "Quality in construction", d: "Sound engineering, good materials and careful supervision, backed by 28+ years of site experience." },
-  { t: "Timely delivery", d: "A home is a family’s most important investment. We plan realistically and keep our commitments." },
-  { t: "Thoughtful design", d: "Vastu-aware planning, modern amenities and gated, green communities designed for everyday comfort." },
-  { t: "Lasting communities", d: "We create spaces where neighbours connect and families belong, and we stay available after handover." },
+  { img: "/about/values/customer-first.webp", t: "Customer first", d: "Every decision begins with what the buyer and the family need, from the first site visit to registration and handover." },
+  { img: "/about/values/transparency.webp", t: "Transparency", d: "Approved layouts, clear titles and registered agreements, with every document open to verification before you book." },
+  { img: "/about/values/quality.webp", t: "Quality in construction", d: "Sound engineering, good materials and careful supervision, backed by 28+ years of site experience." },
+  { img: "/about/values/timely-delivery.webp", t: "Timely delivery", d: "A home is a family’s most important investment. We plan realistically and keep our commitments." },
+  { img: "/about/values/thoughtful-design.webp", t: "Thoughtful design", d: "Vastu-aware planning, modern amenities and green communities designed for everyday comfort." },
+  { img: "/about/values/lasting-communities.webp", t: "Lasting communities", d: "We create spaces where neighbours connect and families belong, and we stay available after handover." },
 ];
 
 export const commitments = [
@@ -189,29 +181,37 @@ export const commitments = [
 
 export const companyProfile = {
   intro: [
-    "Kalpavruksha Developers is a Hyderabad-based real estate company focused on premium villa communities in the city’s high-growth corridor. The company is led by Nanubala Bala Prakash, a civil engineer with more than 28 years of experience in planning, construction and project delivery.",
-    "Our approach is simple: choose the right location, plan the community carefully, build to a high standard and hand over on time. Our flagship project, Evara, is an HMDA-approved gated villa community at Dundigal, Exit No. 5.",
+    "Kalpavruksha Developers is a Hyderabad-based real estate company creating residential and commercial spaces, with a focus on premium villa communities in the city’s high-growth corridor. We are built on hands-on civil engineering experience, with a focus on well-located land, clear documentation and careful construction, so families can invest in their homes with confidence.",
+    "Our approach is simple: choose the right location, plan the community carefully, build to a high standard and hand over on time.",
   ],
   pillars: [
-    { t: "Prime locations", d: "Sites picked for connectivity, infrastructure and long-term appreciation, close to the Outer Ring Road." },
-    { t: "Engineering-led delivery", d: "Planning and construction guided by decades of hands-on civil engineering experience." },
-    { t: "Complete lifestyle", d: "Clubhouse, landscaped open spaces, security and modern amenities within a gated community." },
-    { t: "Approved and transparent", d: "HMDA approvals and clear documentation, so buyers can decide with confidence." },
+    { img: "/about/pillars/prime-locations.webp", t: "Prime locations", d: "Sites picked for connectivity, infrastructure and long-term appreciation, close to the Outer Ring Road." },
+    { img: "/about/pillars/engineering.webp", t: "Engineering-led delivery", d: "Planning and construction guided by decades of hands-on civil engineering experience." },
+    { img: "/about/pillars/community-living.webp", t: "Community living", d: "Clubhouse, landscaped open spaces, security and modern amenities within a villa community." },
+    { img: "/about/pillars/hmda-approved.webp", t: "HMDA approved, fully documented", d: "HMDA-approved layouts and clear documentation, so buyers can decide with confidence." },
   ],
 };
 
 // Drone clips for the home page hero. Put the files in public/videos/ with these names.
-export const heroVideos = ["/videos/drone-1.mp4", "/videos/drone-2.mp4"];
+// One edited reel (5 drone clips, ~43s, crossfaded). The old single clips stay in /public/videos as backups.
+export const heroVideos = ["/videos/hero-reel.mp4"];
+export const heroPoster = "/videos/hero-reel-poster.jpg";
 
 export const heroStats = [
   { to: 28, suffix: "+", label: "Years of experience" },
   { to: 111, suffix: "", label: "Villas at Evara" },
-  { to: 6.35, suffix: "", label: "Acres gated community", decimals: 2 },
+  { to: 6.35, suffix: "", label: "Acres villa community", decimals: 2 },
   { text: "HMDA", label: "Approved project" },
 ];
 
 // Real customer reviews go here. Leave empty until you have genuine ones: placeholders show instead.
-export const testimonials: { name: string; project?: string; text: string; photo?: string }[] = [];
+export const testimonials: { name: string; project?: string; text: string; photo?: string }[] = [
+  { name: "Prasad", project: "Independent villa owner", text: "I still remember the independent house Prakash Garu constructed for us in Secunderabad back in 2005. His dedication, attention to quality and commitment left a lasting impression on our family. Even after all these years, we remember the experience with great satisfaction. It’s wonderful to see his journey continue with projects like EVARA." },
+  { name: "Administrative Head", project: "SGS Ashram", text: "The dedication shown by Prakash Garu and his team throughout the SGS Ashram project was commendable. Their responsiveness, commitment to quality and willingness to address our requirements made the association a good experience." },
+  { name: "Rajesh Kumar", project: "Flat owner", text: "Our experience with Srinivasam gave us a positive impression of Prakash Garu. We are happy to explore another opportunity with his new venture, EVARA." },
+  { name: "Ajay Kumar", project: "Villa owner", text: "Good construction practices and timely project progress make EVARA an interesting choice. We look forward to our dream villa taking shape." },
+  { name: "P Srinivas Rao", project: "Kalpavruksha’s EVARA", text: "Having known Prakash Garu for some time, his vision and commitment give us confidence. EVARA is another project we’re excited to be associated with." },
+];
 
 export const homeAbout = [
   "We believe that great spaces begin with a strong foundation of trust. As a real estate development company, we are dedicated to creating thoughtfully designed residential and commercial spaces that bring together quality, comfort, and lasting value.",
@@ -223,4 +223,15 @@ export const homeStory = [
   "Life is a collection of moments, milestones, and new beginnings. From the excitement of owning your first home to the joy of watching your family grow, every chapter deserves a special place of its own.",
   "At Kalpavruksha Developers, we understand that choosing a home is a deeply personal journey. It is about finding a space that reflects your individuality, complements your lifestyle, and gives you the freedom to imagine a future of your own.",
   "Whether it is a quiet morning on your balcony, a festive gathering with loved ones, or the simple comfort of returning home after a long day, it is these everyday moments that make a place truly yours. We believe the most beautiful stories are not written on paper, but lived within the walls we call home.",
+];
+
+
+export const locationAdvantages: [string, string][] = [
+  ["Close to", "Proposed IT Park, Kandlakoya"],
+  ["2 min", "Marri Laxman Reddy Engineering College"],
+  ["2 min", "Aeronautical Engineering College"],
+  ["5 min", "Vitalis International School"],
+  ["6 min", "ORR Exit 5"],
+  ["6 min", "Ryan International School"],
+  ["10 min", "Arundhathi Institute of Medical Sciences & Hospitals"],
 ];

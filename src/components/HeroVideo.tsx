@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-export default function HeroVideo({ sources }: { sources: string[] }) {
+export default function HeroVideo({ sources, poster }: { sources: string[]; poster?: string }) {
   const [i, setI] = useState(0);
   const [failed, setFailed] = useState(0);
   if (!sources.length || failed >= sources.length) return null;
@@ -11,6 +11,7 @@ export default function HeroVideo({ sources }: { sources: string[] }) {
       key={i}
       className="hero-video"
       src={sources[i]}
+      poster={poster}
       autoPlay
       muted
       playsInline

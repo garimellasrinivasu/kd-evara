@@ -1,3 +1,4 @@
+import MapLink from "./MapLink";
 import Link from "next/link";
 import Brand from "./Brand";
 import { company, nav, project } from "@/data/site";
@@ -14,8 +15,8 @@ export default function Footer() {
       <div className="ft-wrap ft-grid">
         <div className="ft-col">
           <h3>Visit Us</h3>
-          <p><strong>Corporate office</strong>{company.corporateOffice}</p>
-          <p><strong>Site office</strong>{company.siteOffice}</p>
+          <p><strong>Corporate office</strong>{company.corporateOffice}<MapLink which="corporate" /></p>
+          <p><strong>Site office</strong>{company.siteOffice}<MapLink which="site" /></p>
         </div>
         <div className="ft-col">
           <h3>Contact</h3>
