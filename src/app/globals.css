@@ -1454,3 +1454,10 @@ img{max-width:100%;height:auto}
 .thanks-sub{margin:6px 0 14px;color:var(--muted);font-size:14.5px}
 .thanks-links{display:flex;flex-wrap:wrap;gap:10px;margin:0}
 /* v160 */
+
+/* Back button strip under the header (Contact and project pages) */
+.back-bar{background:#0C1D38;border-bottom:1px solid rgba(220,196,143,.22)}
+.back-bar a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-right:12px;color:var(--gold-soft);font-size:14px;font-weight:600;text-decoration:none}
+.back-bar a svg{transition:translate .2s}
+.back-bar a:hover{color:#fff}
+.back-bar a:hover svg{translate:-3px 0}

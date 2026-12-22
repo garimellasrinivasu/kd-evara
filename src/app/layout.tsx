@@ -5,6 +5,8 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import MobileBar from "@/components/MobileBar";
 import SiteFx from "@/components/SiteFx";
+import BackBar from "@/components/BackBar";
+import SamePageLinks from "@/components/SamePageLinks";
 import "./globals.css";
 
 const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-display" });
@@ -36,11 +38,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${body.variable} ${brand.variable} ${num.variable}`}>
       <body>
         <Header />
+        <BackBar />
         <main>{children}</main>
         <Footer />
         <WhatsAppButton />
         <MobileBar />
         <SiteFx />
+        <SamePageLinks />
       </body>
     </html>
   );

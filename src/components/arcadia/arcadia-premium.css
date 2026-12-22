@@ -512,7 +512,7 @@
 
 
 /* Fit under the Kalpavruksha site header (sticky; ArcadiaPage measures it into --site-header). */
-.arcadia-premium-page .ap-hero { min-height: calc(100svh - var(--site-header, 101px)); }
+.arcadia-premium-page .ap-hero { min-height: calc(100svh - var(--site-header, 101px) - 45px); }
 .arcadia-premium-page .section-nav { top: calc(var(--site-header, 101px) - 1px); z-index: 20; }
 .arcadia-premium-page .configurations__intro { top: calc(var(--site-header, 101px) + 92px); }
 .arcadia-premium-page section[id] { scroll-margin-top: calc(var(--site-header, 101px) - 18px); }
