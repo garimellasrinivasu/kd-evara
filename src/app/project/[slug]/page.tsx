@@ -12,7 +12,7 @@ export const instant = false;
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return [...completedProjects.map((p) => ({ slug: p.slug })), ...otherOngoing.map((p) => ({ slug: p.slug }))];
+  return [...completedProjects.map((p) => ({ slug: p.slug })), ...otherOngoing.filter((p) => p.slug !== "praneeth-pranav-arcadia-premium").map((p) => ({ slug: p.slug }))]; // Arcadia Premium has its own page
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

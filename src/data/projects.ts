@@ -340,5 +340,5 @@ export const upcomingProjects = [
 
 // Other ongoing projects shown beside Evara. Fill in the details and add a hero photo when ready.
 export const otherOngoing = [
-  { slug: "praneeth-pranav-arcadia-premium", name: "Praneeth Pranav Arcadia Premium", tag: "Premium residences", place: "Hyderabad", hero: "" },
+  { slug: "praneeth-pranav-arcadia-premium", name: "Praneeth Pranav Arcadia Premium", tag: "Luxury triplex villas", place: "Dundigal, Hyderabad", hero: "/arcadia-premium/images/villa-east-original.webp", intro: "An exclusive villa community in Dundigal, created for families who value privacy, larger spaces, refined elevations and a calm gated-neighbourhood experience." },
 ];
