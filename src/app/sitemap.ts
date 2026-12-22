@@ -1,7 +1,8 @@
+export const dynamic = "force-static";
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/data/blogs";
 import { completedProjects, otherOngoing } from "@/data/projects";
-export const dynamic = "force-static";
+
 
 const base = "https://kalpavrukshadevelopers.com";
 
