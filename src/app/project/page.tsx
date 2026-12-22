@@ -56,15 +56,15 @@ export default function Projects() {
             </article>
             {otherOngoing.map((o) => (
               <article key={o.slug} className="pf pf-soon">
-                <div className="pf-img pf-ph" aria-hidden="true">
+                <Link href={`/project/${o.slug}`} className="pf-img" style={{ position: "relative", overflow: "hidden" }} aria-label={`View ${o.name}`}>
+                  <Image src={o.hero} alt={`${o.name} villas`} fill sizes="(max-width:900px) 100vw, 640px" />
                   <span className="pf-badge">Ongoing</span>
-                  <span className="pf-mono">PP</span>
-                </div>
+                </Link>
                 <div className="pf-body">
                   <p className="pf-place">{o.place}</p>
                   <h3>{o.name}</h3>
                   <p className="pf-tag">{o.tag}</p>
-                  <p className="pf-intro">Project details and photographs will be shared here shortly. Register your interest and our team will keep you informed.</p>
+                  <p className="pf-intro">{o.intro}</p>
                   <div className="btns">
                     <Link className="btn btn-gold" href={`/project/${o.slug}`}>View project</Link>
                     <Link className="btn btn-outline-dark" href="/contact">Enquire now</Link>
