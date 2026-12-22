@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: echo hello
+      - run: npm install && npm run build
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io

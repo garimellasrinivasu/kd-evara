@@ -7,8 +7,6 @@ import LeadForm from "@/components/LeadForm";
 import { completedProjects, otherOngoing } from "@/data/projects";
 import { company } from "@/data/site";
 
-export const instant = false;
-
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
