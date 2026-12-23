@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import ArcadiaPage from "@/components/arcadia/ArcadiaPage";
+import { arcadiaHtml } from "@/components/arcadia/content";
 import { company } from "@/data/site";
 import "@/components/arcadia/arcadia-premium.css";
 
@@ -19,5 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function ArcadiaPremium() {
-  return <ArcadiaPage whatsapp={company.whatsapp} className={jakarta.variable} />;
+  return <ArcadiaPage chat name="Praneeth Pranav Arcadia Premium" html={arcadiaHtml} whatsapp={company.whatsapp} className={jakarta.variable} />;
 }

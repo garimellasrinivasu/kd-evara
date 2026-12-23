@@ -1,12 +1,9 @@
 "use client";
-import { useEffect, useRef } from "react";
-import { arcadiaHtml } from "./content";
+import { useEffect, useMemo, useRef } from "react";
 import { startArcadia } from "./interactions";
 
 type Chat = { destroy: () => void };
 type ChatWindow = Window & { SiteChat?: { mount: (config: unknown) => Chat }; SiteChatConfig?: unknown };
-
-const markup = { __html: arcadiaHtml };
 
 function loadScript(src: string): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -26,8 +23,9 @@ function loadChat() {
   return chatReady;
 }
 
-export default function ArcadiaPage({ whatsapp, className }: { whatsapp: string; className?: string }) {
+export default function ArcadiaPage({ name, html, whatsapp, className, chat: withChat = false }: { name: string; html: string; whatsapp: string; className?: string; chat?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
+  const markup = useMemo(() => ({ __html: html }), [html]);
 
   useEffect(() => {
     const page = ref.current;
@@ -35,15 +33,15 @@ export default function ArcadiaPage({ whatsapp, className }: { whatsapp: string;
     const header = document.querySelector<HTMLElement>("header.nav");
     const measure = new ResizeObserver(() => page.style.setProperty("--site-header", `${header?.offsetHeight ?? 0}px`));
     if (header) measure.observe(header);
-    const stop = startArcadia(page, whatsapp);
+    const stop = startArcadia(page, whatsapp, name);
     let chat: Chat | undefined;
     let left = false;
-    loadChat().then(() => {
+    if (withChat) loadChat().then(() => {
       const w = window as ChatWindow;
       if (!left) chat = w.SiteChat?.mount(w.SiteChatConfig);
     }).catch(() => { /* the page works without the chat guide */ });
     return () => { left = true; measure.disconnect(); chat?.destroy(); stop(); };
-  }, [whatsapp]);
+  }, [whatsapp, name, withChat]);
 
   return <div ref={ref} id="arcadia-top" className={`arcadia-premium-page ${className ?? ""}`} dangerouslySetInnerHTML={markup} />;
 }

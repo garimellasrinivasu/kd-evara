@@ -340,5 +340,7 @@ export const upcomingProjects = [
 
 // Other ongoing projects shown beside Evara. Fill in the details and add a hero photo when ready.
 export const otherOngoing = [
-  { slug: "praneeth-pranav-arcadia-premium", name: "Praneeth Pranav Arcadia Premium", tag: "Luxury triplex villas", place: "Dundigal, Hyderabad", hero: "/arcadia-premium/images/villa-east-original.webp", intro: "An exclusive villa community in Dundigal, created for families who value privacy, larger spaces, refined elevations and a calm gated-neighbourhood experience." },
+  { slug: "praneeth-pranav-arcadia-premium", name: "Praneeth Pranav Arcadia Premium", short: "Arcadia Premium", tag: "Luxury triplex villas", place: "Dundigal, Hyderabad", hero: "/arcadia-premium/images/villa-east-original.webp", intro: "An exclusive villa community in Dundigal, created for families who value privacy, larger spaces, refined elevations and a calm gated-neighbourhood experience." },
+  { slug: "praneeth-redfern-square", name: "Praneeth Redfern Square", short: "Redfern Square", tag: "Contemporary independent villas", place: "Maheswaram, Hyderabad", hero: "/redfern-square/villa.webp", intro: "A planned community of 348 villas across 31 acres at Maheswaram, with a clubhouse, a temple, over 3 acres of parks and play areas, and wide internal roads." },
+  { slug: "aalaya-aravindam", name: "Aalaya Aravindam", short: "Aravindam", tag: "Plotted community near NIMZ", place: "Didgi, Zaheerabad", hero: "/aalaya-aravindam/card.webp", intro: "A plotted community of 430 plots on about 30 acres at Didgi, Zaheerabad, planned with three parks and 33 ft and 40 ft wide roads, close to NIMZ." },
 ];
