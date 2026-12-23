@@ -3,9 +3,10 @@
  * Returns a cleanup function that puts the page back to its starting state.
  * @param {HTMLElement} page
  * @param {string} whatsapp digits only, with country code
+ * @param {string} project name used in the WhatsApp message
  * @returns {() => void}
  */
-export function startArcadia(page, whatsapp) {
+export function startArcadia(page, whatsapp, project) {
     const original = page.innerHTML;
     const listeners = new AbortController();
     const { signal } = listeners;
@@ -210,7 +211,7 @@ export function startArcadia(page, whatsapp) {
     page.querySelectorAll('.gallery__item[data-image]').forEach((item) => item.addEventListener('click', () => {
         const image = new Image();
         image.src = item.dataset.image;
-        image.alt = item.querySelector('img')?.alt || 'Arcadia Premium gallery image';
+        image.alt = item.querySelector('img')?.alt || project + ' gallery image';
         openLightbox(image);
     }));
     page.querySelectorAll('[data-lightbox-open]').forEach((button) => button.addEventListener('click', () => {
@@ -258,9 +259,9 @@ export function startArcadia(page, whatsapp) {
         event.preventDefault();
         const data = new FormData(form);
         const value = (key) => String(data.get(key) ?? '').trim();
-        const lines = [['Name', 'name'], ['Mobile', 'phone'], ['Email', 'email'], ['Villa type', 'flat'], ['Message', 'message']]
+        const lines = [['Name', 'name'], ['Mobile', 'phone'], ['Email', 'email'], ['Interested in', 'flat'], ['Message', 'message']]
             .filter(([, key]) => value(key)).map(([label, key]) => label + ': ' + value(key));
-        const text = 'Hello, I would like to know more about Praneeth Pranav Arcadia Premium.\n\n' + lines.join('\n');
+        const text = 'Hello, I would like to know more about ' + project + '.\n\n' + lines.join('\n');
         const url = 'https://wa.me/' + whatsapp + '?text=' + encodeURIComponent(text);
         window.open(url, '_blank', 'noopener,noreferrer');
         const status = form.querySelector('.form-status');

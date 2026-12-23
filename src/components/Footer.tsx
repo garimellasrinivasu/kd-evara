@@ -40,7 +40,7 @@ export default function Footer() {
       <div className="ft-base">
         <div className="ft-wrap">
           <p className="ft-legal">
-            {company.rera ? `RERA registration: ${company.rera}. ` : "RERA registration details to be added. "}{project.approval}. The information on this website is for general information only and does not constitute an offer or contract. Layout, plot sizes, amenities and specifications are subject to approvals from the competent authorities. Please verify all details and documents before purchase.
+            {company.rera ? `${project.name} RERA registration: ${company.rera}. ` : "RERA registration details to be added. "}{project.name} is {project.approval}. The information on this website is for general information only and does not constitute an offer or contract. Layout, plot sizes, amenities and specifications are subject to approvals from the competent authorities. Please verify all details and documents before purchase.
           </p>
           <p className="ft-copy">© 2026 {company.legalName || company.name}. All rights reserved.</p>
         </div>

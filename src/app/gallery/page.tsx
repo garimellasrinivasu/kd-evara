@@ -26,7 +26,7 @@ export default function Gallery() {
 
   const projects: GalleryProject[] = [
     { slug: "evara", name: "Kalpavruksha’s EVARA", short: "EVARA", status: "ongoing", place: "Dundigal, Exit No. 5, Hyderabad", cover: villaElevations()[0]?.src ?? null, href: "/project/evara", categories: evaraCats },
-    ...otherOngoing.map((o): GalleryProject => ({ slug: o.slug, name: o.name, short: "Arcadia Premium", status: "ongoing", place: o.place, cover: o.hero || null, href: "/project#ongoing", categories: [] })),
+    ...otherOngoing.map((o): GalleryProject => ({ slug: o.slug, name: o.name, short: o.short, status: "ongoing", place: o.place, cover: o.hero || null, href: "/project#ongoing", categories: [] })),
     ...completedProjects.map((c): GalleryProject => ({
       slug: c.slug, name: c.name, short: short[c.slug], status: "completed", place: c.location, cover: c.hero || null, href: `/project/${c.slug}`,
       categories: c.gallery.length ? [{ slug: "photos", label: "Photos", title: c.name, desc: `${c.type} · ${c.location}`, items: c.gallery.map((g) => ({ type: "image" as const, src: g.src, alt: g.alt, caption: c.name })) }] : [],
