@@ -149,7 +149,7 @@ export const md = {
   figures: [
     { v: "28+", l: "Years of civil engineering and real estate experience" },
     { v: "600+", l: "Villas executed and delivered" },
-    { v: "11+ L", l: "Sq. ft. of villa construction executed" },
+    { v: "15 L+", l: "Sq. ft. of villa construction executed" },
     { v: "5 L+", l: "Sq. ft. delivered as a promoter" },
   ],
   expertise: [
