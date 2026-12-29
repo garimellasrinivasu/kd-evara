@@ -1284,6 +1284,10 @@ img{max-width:100%;height:auto}
 .fv-box blockquote{margin:8px 0 0;font-family:var(--font-display),serif;font-style:italic;font-weight:500;font-size:clamp(18px,1.9vw,23px);line-height:1.45;color:var(--navy-deep)}
 .fv-line{display:block;width:56px;height:2px;margin:16px 0 14px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .fv-sign{text-align:center}
+.bless{max-width:900px}
+.bless .fv-line{margin:0 0 14px}
+.bless-line{margin:0;font-family:var(--font-display),serif;font-weight:500;font-size:clamp(20px,2vw,25px);line-height:1.45;color:var(--navy-deep);text-wrap:balance}
+.bless-line+.bless-line{margin-top:6px}
 .fv-photo{position:relative;width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid var(--gold);flex:none}
 .fv-photo img{object-fit:cover;object-position:50% 14%}
 .fv-sign strong{display:block;font-family:var(--font-display),serif;font-size:19px;font-weight:600;color:var(--navy-deep);line-height:1.2}

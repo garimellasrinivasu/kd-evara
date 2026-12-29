@@ -5,7 +5,7 @@ import PortraitCard from "@/components/PortraitCard";
 import MilestoneGrid from "@/components/MilestoneGrid";
 import RevealGroup from "@/components/RevealGroup";
 import CtaBand from "@/components/CtaBand";
-import { coreValues, md, missionVision } from "@/data/site";
+import { blessings, coreValues, md, missionVision } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Leadership and Vision",
@@ -16,6 +16,16 @@ export default function Leadership() {
   return (
     <>
       <PageHero kicker="About us · Leadership and vision" title="The people behind Kalpavruksha" />
+
+      <section className="section cream fv" aria-label={blessings.kicker}>
+        <div className="wrap">
+          <div className="fv-box bless">
+            <p className="kicker dark">{blessings.kicker}</p>
+            <span className="fv-line" aria-hidden="true" />
+            {blessings.lines.map((t) => (<p key={t} className="bless-line">{t}</p>))}
+          </div>
+        </div>
+      </section>
 
       <section className="section dark-band md-light">
         <div className="wrap lead-grid">
