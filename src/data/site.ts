@@ -128,6 +128,15 @@ export const companyMilestones = [
   { v: "6.35 Acres", l: "Evara villa community" },
 ];
 
+// Shown on the Leadership page, just above the Managing Director's profile.
+export const blessings = {
+  kicker: "With blessings and gratitude",
+  lines: [
+    "Kalpavruksha Developers was established with the good wishes and blessings of Sri Narendra Kamaraju garu, Chairman & Managing Director of Praneeth Group.",
+    "We are deeply grateful for his support in making this company a reality.",
+  ],
+};
+
 export const md = {
   name: "Nanubala Bala Prakash",
   title: "Managing Director, Kalpavruksha Developers",
